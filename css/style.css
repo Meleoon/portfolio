@@ -154,6 +154,7 @@ body.booting, html:has(> body.booting) { overflow: hidden; }
   .tap-note { --w: 92px; }
   .tap-note span { font-size: 30px; left: calc(var(--w) * .45); rotate: -3deg; }
 }
+.tap-note.flip span { left: auto; right: calc(var(--w) * .1); translate: 0 0; rotate: -4deg; }
 
 /* bureau + fenêtres déplaçables */
 .desk { position: relative; height: 560px; }
@@ -181,14 +182,14 @@ body.booting, html:has(> body.booting) { overflow: hidden; }
 .k-mint { background: var(--mint) repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0 2px, transparent 2px 5px); }
 .mini-play { position: absolute; top: -4px; bottom: -4px; left: 30px; width: 2px; background: var(--red); animation: miniplay 5s steps(50) infinite; }
 @keyframes miniplay { to { left: calc(100% - 2px); } }
-.sticker { width: 138px !important; aspect-ratio: 1; border-radius: 50%; background: var(--paper); border: var(--b); box-shadow: var(--hard); display: grid; place-items: center; text-align: center; cursor: grab; touch-action: none; }
+.sticker { width: 118px !important; aspect-ratio: 1; border-radius: 50%; background: var(--paper); border: var(--b); box-shadow: var(--hard); display: grid; place-items: center; text-align: center; cursor: grab; touch-action: none; }
 .sticker span { display: block; font: 400 38px/.85 var(--f-pix); animation: spin 18s steps(36) infinite; }
 .sticker small { display: block; font: 10px/1.2 var(--f-lab); margin-top: 6px; }
 .pstar { width: 46px !important; aspect-ratio: 1; background: var(--yellow); pointer-events: none;
   clip-path: polygon(50% 0, 62% 36%, 100% 38%, 69% 60%, 80% 100%, 50% 76%, 20% 100%, 31% 60%, 0 38%, 38% 36%); }
 .pstar.small { width: 30px !important; background: var(--black); }
 
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .hero-grid { grid-template-columns: 1fr; }
   .desk { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 30px; }
   .desk > * { position: relative; left: auto; top: auto; width: auto; }
@@ -303,6 +304,24 @@ body.booting, html:has(> body.booting) { overflow: hidden; }
 @media (max-width: 800px) { .feature-body { grid-template-columns: 1fr; } .feature-media { border-right: 0; border-bottom: var(--b); } }
 
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+
+/* carrousel par créateur : 3 cartes visibles (2 sur tablette, 1 + un bout de la suivante sur téléphone) */
+.reel { --per: 3; --gap: 32px; position: relative; }
+.reel-track { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px 4px 16px; margin: -8px -4px -16px; }
+.reel-track::-webkit-scrollbar { display: none; }
+.reel-track > .card { flex: 0 0 calc((100% - var(--gap) * (var(--per) - 1)) / var(--per)); scroll-snap-align: start; min-width: 0; }
+.reel-track > .card-long { flex-basis: calc((100% - var(--gap) * (var(--per) - 1)) / var(--per) * 2 + var(--gap)); }
+.reel-btn { position: absolute; top: 40%; z-index: 3; width: 58px; height: 58px; display: grid; place-items: center; font: 400 44px/1 var(--f-pix); color: var(--black); background: var(--lime); border: var(--b); border-radius: 50%; box-shadow: 4px 4px 0 var(--black); }
+.reel-btn:hover { background: var(--pink); }
+.reel-btn.prev { left: -12px; } .reel-btn.next { right: -12px; } /* .wrap laisse ≥ 16 px de marge : la flèche reste dans l'écran */
+.reel-btn[hidden] { display: none; }
+@media (max-width: 980px) { .reel { --per: 2; --gap: 24px; } }
+@media (max-width: 600px) {
+  .reel { --per: 1.2; --gap: 18px; }
+  .reel-track > .card-long { flex-basis: 92%; }
+  .reel-btn { width: 48px; height: 48px; font-size: 36px; }
+  .reel-btn.prev { left: -6px; } .reel-btn.next { right: -6px; }
+}
 .card { background: var(--paper); color: var(--black); border: var(--b); box-shadow: var(--hard); rotate: var(--r, 0deg); transition: rotate .15s steps(2), translate .15s steps(2), opacity .4s steps(4); }
 .card:hover { rotate: 0deg; translate: -3px -3px; }
 .card-media { position: relative; display: grid; place-items: center; padding: 26px 0; background: var(--c); border-bottom: var(--b); }

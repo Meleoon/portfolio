@@ -124,7 +124,7 @@
   const card = (m, i) => {
     const c = COLORS[i % COLORS.length], tag = (m.tags || [])[0], vert = m.format === "short";
     return `
-    <article class="card c-${c} ${vert ? "" : "card-long"} reveal" style="--r:${TILTS[i % TILTS.length]}deg">
+    <article class="card c-${c} ${vert ? "" : "card-long"}" style="--r:${TILTS[i % TILTS.length]}deg">
       <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-t">${vert ? "short" : "vidéo longue"}</span></div>
       <div class="card-media">${tag ? `<span class="card-tag">${esc(tag)}</span>` : ""}${player({ vid: videoId(m.lien), label: m.titre, vert })}</div>
       <div class="card-foot">
@@ -151,7 +151,11 @@
         <h3>${esc(g.name)}</h3>
         <div class="creator-stats">${g.vues ? stat(num(g.vues), "vues") : ""}${g.likes ? stat(num(g.likes), "likes") : ""}${stat(g.list.length, g.list.length > 1 ? "montages" : "montage")}</div>
       </div>
-      <div class="cards">${g.list.map(card).join("")}</div>
+      <div class="reel reveal">
+        <button class="reel-btn prev" type="button" aria-label="Montages précédents de ${esc(g.name)}" hidden>‹</button>
+        <div class="reel-track">${g.list.sort((a, b) => (b.vues || 0) - (a.vues || 0)).map(card).join("")}</div>
+        <button class="reel-btn next" type="button" aria-label="Autres montages de ${esc(g.name)}" hidden>›</button>
+      </div>
     </div>`).join("") + `
     <div class="creator">
       <div class="creator-head reveal"><h3>Toi ?</h3><div class="creator-stats">${stat("???", "vues à venir")}</div></div>
@@ -163,6 +167,21 @@
         </article>
       </div>
     </div>`;
+
+  // carrousels : les 3 meilleurs visibles, les flèches font défiler le reste (1 « page » à la fois)
+  $$(".reel").forEach((reel) => {
+    const track = $(".reel-track", reel), prev = $(".prev", reel), next = $(".next", reel);
+    const update = () => {
+      prev.hidden = track.scrollLeft < 4;
+      next.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    const go = (dir) => track.scrollBy({ left: dir * track.clientWidth, behavior: RM ? "auto" : "smooth" });
+    prev.addEventListener("click", () => go(-1));
+    next.addEventListener("click", () => go(1));
+    track.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  });
 
   /* ---------- process ---------- */
   $("#steps").innerHTML = (S.process || []).map((s, i) => `
@@ -309,14 +328,19 @@
   const placeNote = () => {
     if (!note || !aboutTab) return;
     const t = aboutTab.getBoundingClientRect(), h = note.parentElement.getBoundingClientRect();
-    note.style.setProperty("--tip-x", `${t.left + t.width / 2 - h.left}px`);
+    // pointe sous l'onglet, sans que le dessin sorte de l'écran (la pointe est à 1/6 de la largeur de la flèche)
+    const tip = Math.min(t.left + t.width / 2 - h.left, h.width - note.offsetWidth * 5 / 6 - 8);
+    note.style.setProperty("--tip-x", `${tip}px`);
+    // l'étiquette passe à gauche de la flèche si elle sortirait de l'écran à droite
+    note.classList.remove("flip");
+    if (note.querySelector("span").getBoundingClientRect().right > h.right - 12) note.classList.add("flip");
   };
   placeNote(); addEventListener("resize", placeNote);
   document.fonts?.ready.then(placeNote); // la largeur des onglets change quand la police pixel arrive
 
   /* ---------- fenêtres déplaçables (bureau, écrans larges) ---------- */
   const desk = $("#desk");
-  const wide = matchMedia("(min-width: 961px)");
+  const wide = matchMedia("(min-width: 1101px)");
   let z = 10;
   $$(".win, .sticker", desk).forEach((w) => {
     const handle = w.classList.contains("sticker") ? w : $(".win-bar", w);

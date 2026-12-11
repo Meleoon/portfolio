@@ -29,7 +29,7 @@
     <a class="hud-logo" href="#accueil"><img id="hudAvatar" alt="" /><span id="hudName">MELEON</span></a>
     <div class="hud-rec" aria-hidden="true"><span class="dot"></span>REC <span id="tc">00:00:00:00</span></div>
     <nav class="tabs" aria-label="Pages">
-      <a data-tab="accueil" href="#accueil">Accueil</a><a data-tab="a-propos" href="#a-propos">À propos</a><a data-tab="contact" href="#contact">Contact</a>
+      <a data-tab="accueil" href="#accueil">Accueil</a><a data-tab="a-propos" href="#a-propos">À propos</a>
     </nav>
     <div class="hud-xp" aria-hidden="true"><span id="xp"></span></div>
   </header>
@@ -68,24 +68,24 @@
         </div>
 
         <div class="desk" id="desk">
-          <figure class="win w-avatar" style="--x:2%;--y:0%;--w:250px;--rot:-3deg">
+          <figure class="win w-avatar" style="--x:2%;--y:0%;--w:40%;--rot:-3deg">
             <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-t">player_01.png</span><span class="win-x">×</span></div>
             <div class="win-body"><img id="deskAvatar" alt="Photo de profil de Meleon" /><figcaption id="deskCaption"></figcaption></div>
           </figure>
 
-          <div class="win w-views" id="wViews" style="--x:50%;--y:2%;--w:290px;--rot:2deg">
+          <div class="win w-views" id="wViews" style="--x:50%;--y:2%;--w:46%;--rot:2deg">
             <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-t">vues.live</span><span class="win-x">×</span></div>
             <div class="win-body"><p class="big" id="viewsCount" data-count="0">0</p><p>vues sur les shorts que j'ai montés. Et ça continue de monter.</p></div>
           </div>
 
-          <div class="sticker" style="--x:78%;--y:30%;--rot:8deg"><span>DISPO<small>nouveaux projets</small></span></div>
+          <div class="sticker" style="--x:76%;--y:30%;--rot:8deg"><span>DISPO<small>nouveaux projets</small></span></div>
 
-          <div class="win w-todo" style="--x:0%;--y:66%;--w:250px;--rot:2deg">
+          <div class="win w-todo" style="--x:0%;--y:66%;--w:40%;--rot:2deg">
             <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-t">todo.txt</span><span class="win-x">×</span></div>
             <div class="win-body"><ul class="todo" id="todo"></ul></div>
           </div>
 
-          <div class="win w-tl" style="--x:42%;--y:58%;--w:340px;--rot:-1.5deg">
+          <div class="win w-tl" style="--x:42%;--y:58%;--w:54%;--rot:-1.5deg">
             <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-t">seq_01.prproj</span><span class="win-x">×</span></div>
             <div class="win-body">
               <div class="mini-tl" aria-hidden="true">
@@ -206,15 +206,11 @@
 
   <!-- ===== CHIFFRES ===== -->
   <section class="numbers"><div class="wrap num-grid" id="numGrid"></div></section>
-  </div>
-
-  <!-- ===================== VUE CONTACT ===================== -->
-  <div class="view" id="contact" data-view hidden>
 
   <div class="tl" data-seq="SEQ_02 — FINAL"></div>
 
-  <!-- ===== CONTACT ===== -->
-  <section class="sec sec-lime contact" id="contactSec">
+  <!-- ===== CONTACT (dans À propos ; les liens #contact y mènent) ===== -->
+  <section class="sec sec-lime contact" id="contact">
     <div class="wrap">
       <span class="tag-black">INSERT COIN</span>
       <h2 class="h-big cut reveal">On monte ta<br />prochaine vidéo ?</h2>
@@ -223,6 +219,7 @@
     </div>
   </section>
   </div>
+
   </main>
 
   <footer class="foot">

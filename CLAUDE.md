@@ -6,12 +6,14 @@ Hébergé sur GitHub et publié par **GitHub Pages** : https://meleoon.github.io
 Le site est servi sous `/portfolio/` : tous les chemins doivent rester relatifs (jamais de `/` au début).
 L'ancien projet Netlify (meleon.netlify.app) est figé : crédits gratuits épuisés le 11/12/2026.
 
-## Structure (site actuel, à la racine → meleon.netlify.app)
+## Structure (site actuel, à la racine → meleoon.github.io/portfolio)
 - `index.html` — squelette des sections (ne contient pas de contenu perso)
 - `js/data.js` — **TOUT le contenu** : pseudo, bio, photo, logiciels, stats, contacts, montages, playlists, avis
 - `js/app.js` — génère le site à partir de `data.js` + effets vidéo
-- `js/tabs.js` — onglets Accueil (montages + playlist) / À propos (fiche joueur, chiffres) / Contact :
+- `js/tabs.js` — onglets Accueil / À propos (fiche joueur, chiffres, contact ; `#contact` ouvre À propos) :
   chaque vue est un `[data-view]`, chaque onglet un `[data-tab]`, l'ancre de l'URL choisit la vue
+- Montages : TOUS ceux de la playlist dans data.js, groupés par créateur ; les 3 plus vus visibles, le reste
+  dans un carrousel à flèches (`.reel`). Responsive testé à 375 / 768 / 1024 / 1366 / 1920 px.
 - `css/style.css` — toute la DA
 - `assets/avatar.webp` — photo de profil ; `assets/refs/` — images de référence de la DA (non publiées)
 
@@ -20,7 +22,7 @@ Mise en page « bureau » (gros nom, fenêtres déplaçables, cartes avec gros c
 timelines V2/V1/A1, coupes franches RVB sur les titres, grain très léger. Texte courant en IBM Plex Mono (lisibilité).
 **Pas de filtre VHS sur les miniatures YouTube** (demande explicite), effets globaux discrets (ça fatiguait les yeux).
 
-## Ancienne version (archive, `v2/` → meleon.netlify.app/v2/)
+## Ancienne version (archive, `v2/` → meleoon.github.io/portfolio/v2/)
 La toute première version du site (DA « jeu pixel », écran PRESS START, console rose) est gardée en mémoire dans
 `v2/` (le dossier s'appelle v2 parce que c'est l'adresse demandée). Elle lit le **même** `js/data.js` et `js/tabs.js`
 (chemins en `../`). Ne plus la faire évoluer sauf demande ; toutes les nouveautés vont sur le site à la racine.

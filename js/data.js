@@ -54,6 +54,7 @@ const SITE = {
 
     { format: "short", lien: "https://www.youtube.com/shorts/dcV1B0Rk53A", chaine: "Kapy", vues: 755006, likes: 22466, titre: "Tu savais que tu pouvais faire ça dans Minecraft ??", desc: "Short pour Kapy.", tags: ["Minecraft"] },
     { format: "short", lien: "https://www.youtube.com/shorts/NvWDev52SGs", chaine: "JOSEPH", vues: 559270, likes: 9223, titre: "Le cercle impossible de Mario", desc: "Short pour JOSEPH.", tags: ["Mario"] },
+    { format: "short", lien: "https://www.youtube.com/shorts/aqVsheEwXwQ", chaine: "JOSEPH", vues: 130780, likes: 2800, titre: "Mario vs le chaos total", desc: "Short pour JOSEPH.", tags: ["Mario"] },
     { format: "short", lien: "https://www.youtube.com/shorts/dOJ0rMGVsGo", chaine: "JOSEPH", vues: 495147, likes: 12825, titre: "Le Koopa qui tue", desc: "Short pour JOSEPH.", tags: ["Mario"] },
     { format: "short", lien: "https://www.youtube.com/shorts/ix84ni1XxVo", chaine: "Kapy", vues: 344915, likes: 6189, titre: "Cette orbe d'XP est GIGANTESQUE !!", desc: "Short pour Kapy.", tags: ["Minecraft"] },
     { format: "short", lien: "https://www.youtube.com/shorts/V1ksCjZy4Bc", chaine: "cl3o", vues: 289943, likes: 9550, titre: "Qui marie les femmes de Rudeus dans la timeline sans Rudeus ?", desc: "Short pour cl3o.", tags: ["Anime"] },

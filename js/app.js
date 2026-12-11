@@ -140,7 +140,9 @@
     if (!g) groups.push((g = { name, list: [], vues: 0, likes: 0 }));
     g.list.push(m); g.vues += m.vues || 0; g.likes += m.likes || 0;
   });
-  groups.sort((a, b) => b.vues - a.vues);
+  // créateurs épinglés (createursEnPremier) d'abord, puis du plus vu au moins vu
+  const pin = (g) => { const i = (S.createursEnPremier || []).findIndex((n) => n.toLowerCase() === g.name.toLowerCase()); return i < 0 ? Infinity : i; };
+  groups.sort((a, b) => pin(a) - pin(b) || b.vues - a.vues);
   $("#workCount").textContent = pad(groups.length);
   const stat = (v, l) => `<span><b>${v}</b> ${l}</span>`;
   $("#creators").innerHTML = groups.map((g) => `

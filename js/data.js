@@ -88,11 +88,9 @@ const SITE = {
     { format: "short", lien: "https://www.youtube.com/shorts/puiPdqMgVzo", chaine: "cl3o", vues: 44883, likes: 1887, titre: "Jerry est en fait pas du tout un looser dans Rick et Morty !!", desc: "Short pour cl3o.", tags: ["Rick et Morty"] },
     { format: "short", lien: "https://www.youtube.com/shorts/k8zkGzAZ1oQ", chaine: "Kapy", vues: 41109, likes: 929, titre: "Lave en approche, que faire ?!", desc: "Short pour Kapy.", tags: ["Minecraft"] },
     { format: "short", lien: "https://www.youtube.com/shorts/5V_Xc0gsb7c", chaine: "Kapy", vues: 19623, likes: 738, titre: "Cette structure Minecraft est INCROYABLE !!", desc: "Short pour Kapy.", tags: ["Minecraft"] },
-    { format: "short", lien: "https://www.youtube.com/shorts/2Yh9cIAhvFQ", chaine: "Cover", vues: 16356, likes: 293, titre: "On peut PLUS jouer à Minecraft ?!?", desc: "Short pour Cover.", tags: ["Minecraft"] },
     { format: "short", lien: "https://www.youtube.com/shorts/YMCTgJ-_HLw", chaine: "azurayte", vues: 16353, likes: 565, titre: "Le métier des Mugiwara dans la vraie vie", desc: "Short pour azurayte.", tags: ["One Piece"] },
     { format: "short", lien: "https://www.youtube.com/shorts/12uaXPhMFOA", chaine: "azurayte", vues: 16102, likes: 555, titre: "Est que Baggy aura un power up ?", desc: "Short pour azurayte.", tags: ["One Piece"] },
     { format: "short", lien: "https://www.youtube.com/shorts/P8uVH0wrmEg", chaine: "Kapy", vues: 5102, likes: 181, titre: "Duel de LUCKY BLOCKS CHANCEUX !!", desc: "Short pour Kapy.", tags: ["Minecraft"] },
-    { format: "short", lien: "https://www.youtube.com/shorts/xHyZSxVaXzE", chaine: "Les Epaules sur la Tête", vues: 4354, likes: 53, titre: "Ce réflexe quotidien te rend paranoïaque.", desc: "Short pour Les Epaules sur la Tête.", tags: [] },
   ],
 
   // Playlists portfolio : colle le lien de la playlist (avec list=...)

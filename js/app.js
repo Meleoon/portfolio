@@ -328,6 +328,7 @@
   const placeNote = () => {
     if (!note || !aboutTab) return;
     const t = aboutTab.getBoundingClientRect(), h = note.parentElement.getBoundingClientRect();
+    if (!h.width) return; // Accueil caché (on est sur À propos) : on recalcule en y revenant
     // pointe sous l'onglet, sans que le dessin sorte de l'écran (la pointe est à 1/6 de la largeur de la flèche)
     const tip = Math.min(t.left + t.width / 2 - h.left, h.width - note.offsetWidth * 5 / 6 - 8);
     note.style.setProperty("--tip-x", `${tip}px`);
@@ -336,6 +337,7 @@
     if (note.querySelector("span").getBoundingClientRect().right > h.right - 12) note.classList.add("flip");
   };
   placeNote(); addEventListener("resize", placeNote);
+  addEventListener("hashchange", () => requestAnimationFrame(placeNote)); // retour sur l'Accueil
   document.fonts?.ready.then(placeNote); // la largeur des onglets change quand la police pixel arrive
 
   /* ---------- fenêtres déplaçables (bureau, écrans larges) ---------- */

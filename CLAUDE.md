@@ -2,7 +2,9 @@
 
 ## Le projet
 Site portfolio statique (HTML / CSS / JS, sans framework, sans build) pour un monteur vidéo.
-Hébergé sur GitHub, déployé automatiquement par Netlify (dossier de publication : `.`, pas de commande de build).
+Hébergé sur GitHub et publié par **GitHub Pages** : https://meleoon.github.io/portfolio/ (branche `main`, racine, pas de build).
+Le site est servi sous `/portfolio/` : tous les chemins doivent rester relatifs (jamais de `/` au début).
+L'ancien projet Netlify (meleon.netlify.app) est figé : crédits gratuits épuisés le 11/12/2026.
 
 ## Structure (site actuel, à la racine → meleon.netlify.app)
 - `index.html` — squelette des sections (ne contient pas de contenu perso)
@@ -74,5 +76,5 @@ Un avis avec `aRemplacer: true` s'affiche comme un emplacement vide.
 5. Une fois validé : `git init`, commit, créer le dépôt GitHub `portfolio` (via `gh` si connecté) et push.
 
 ## Workflow habituel
-- Modifier → je vérifie en local → commit avec un message clair → push sur `main` → Netlify republie seul.
+- Modifier → je vérifie en local → commit avec un message clair → push sur `main` → GitHub Pages republie seul (~1 min).
 - Pour ajouter une vidéo : ajouter une entrée dans `SITE.montages` de `data.js`, rien d'autre.

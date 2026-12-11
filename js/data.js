@@ -10,7 +10,7 @@ const SITE = {
   metier: "Monteur vidéo",
   niveau: "07",                       // affiché dans la barre du haut : "XP: MONTAGE LVL 07"
   avatar: "assets/avatar.webp",       // ta photo de profil
-  derniereMaj: "18 nov 2026",
+  derniereMaj: "11 déc 2026",
 
   // Bio : à réécrire (garde des phrases courtes, style "fiche joueur")
   bio: {
@@ -46,22 +46,22 @@ const SITE = {
   // Tes montages : colle les liens YouTube.
   // format : "long" (vidéo classique, en haut) ou "short" (vertical, dans la grille des shorts)
   // chaine (optionnel) : la chaîne pour qui tu as monté la vidéo
-  // vues / likes (optionnel) : chiffres affichés sur la carte — relevés sur YouTube le 18 nov 2026, à mettre à jour à la main
+  // vues / likes (optionnel) : chiffres affichés sur la carte — relevés sur YouTube le 11 déc 2026, à mettre à jour à la main
   // Créateurs affichés en premier dans « Ils m'ont fait confiance » (les autres suivent, du plus vu au moins vu)
   createursEnPremier: ["Azurhys"],
   montages: [
     { format: "long",  lien: "https://www.youtube.com/watch?v=eFQUxnCRSOY", chaine: "Azurhys", titre: "Comment construire un bon RANDOMIZER ?", desc: "Vidéo longue montée pour Azurhys.", tags: ["Vidéo longue"] },
 
-    { format: "short", lien: "https://www.youtube.com/shorts/dcV1B0Rk53A", chaine: "Kapy", vues: 754868, likes: 22488, titre: "Tu savais que tu pouvais faire ça dans Minecraft ??", desc: "Short pour Kapy.", tags: ["Minecraft"] },
-    { format: "short", lien: "https://www.youtube.com/shorts/NvWDev52SGs", chaine: "JOSEPH", vues: 559265, likes: 9223, titre: "Le cercle impossible de Mario", desc: "Short pour JOSEPH.", tags: ["Mario"] }, // stats du 11 déc 2026
-    { format: "short", lien: "https://www.youtube.com/shorts/dOJ0rMGVsGo", chaine: "JOSEPH", vues: 385910, likes: 10788, titre: "Le Koopa qui tue", desc: "Short pour JOSEPH.", tags: ["Mario"] },
-    { format: "short", lien: "https://www.youtube.com/shorts/oVe1feUCbYA", chaine: "JOSEPH", vues: 80515, likes: 2372, titre: "Tu préfères ?", desc: "Short pour JOSEPH.", tags: ["Mario"] }, // stats du 11 déc 2026
-    { format: "short", lien: "https://www.youtube.com/shorts/ix84ni1XxVo", chaine: "Kapy", vues: 344882, likes: 6200, titre: "Cette orbe d'XP est GIGANTESQUE !!", desc: "Short pour Kapy.", tags: ["Minecraft"] },
-    { format: "short", lien: "https://www.youtube.com/shorts/V1ksCjZy4Bc", chaine: "cl3o", vues: 288835, likes: 9513, titre: "Qui marie les femmes de Rudeus dans la timeline sans Rudeus ?", desc: "Short pour cl3o.", tags: ["Anime"] },
-    { format: "short", lien: "https://www.youtube.com/shorts/6mLLCHNnQ4I", chaine: "cl3o", vues: 266364, likes: 13067, titre: "Pourquoi Spider-Man est le seul à souffrir lors du snap ?", desc: "Short pour cl3o.", tags: ["Ciné"] },
-    { format: "short", lien: "https://www.youtube.com/shorts/jUuSU0N0RFo", chaine: "Kapy", vues: 260468, likes: 7421, titre: "Le secret pour trouver du diamant facilement", desc: "Short pour Kapy.", tags: ["Minecraft"] },
-    { format: "short", lien: "https://www.youtube.com/shorts/2OZVVHKWic4", chaine: "cl3o", vues: 237307, likes: 8804, titre: "Qui sont les personnages les plus forts de Rick et Morty ?", desc: "Short pour cl3o.", tags: ["Rick et Morty"] },
-    { format: "short", lien: "https://www.youtube.com/shorts/YMCTgJ-_HLw", chaine: "azurayte", vues: 16306, likes: 566, titre: "Le métier des Mugiwara dans la vraie vie", desc: "Short pour azurayte.", tags: ["One Piece"] },
+    { format: "short", lien: "https://www.youtube.com/shorts/dcV1B0Rk53A", chaine: "Kapy", vues: 755006, likes: 22466, titre: "Tu savais que tu pouvais faire ça dans Minecraft ??", desc: "Short pour Kapy.", tags: ["Minecraft"] },
+    { format: "short", lien: "https://www.youtube.com/shorts/NvWDev52SGs", chaine: "JOSEPH", vues: 559266, likes: 9223, titre: "Le cercle impossible de Mario", desc: "Short pour JOSEPH.", tags: ["Mario"] },
+    { format: "short", lien: "https://www.youtube.com/shorts/dOJ0rMGVsGo", chaine: "JOSEPH", vues: 495149, likes: 12825, titre: "Le Koopa qui tue", desc: "Short pour JOSEPH.", tags: ["Mario"] },
+    { format: "short", lien: "https://www.youtube.com/shorts/oVe1feUCbYA", chaine: "JOSEPH", vues: 80515, likes: 2372, titre: "Tu préfères ?", desc: "Short pour JOSEPH.", tags: ["Mario"] },
+    { format: "short", lien: "https://www.youtube.com/shorts/ix84ni1XxVo", chaine: "Kapy", vues: 344915, likes: 6189, titre: "Cette orbe d'XP est GIGANTESQUE !!", desc: "Short pour Kapy.", tags: ["Minecraft"] },
+    { format: "short", lien: "https://www.youtube.com/shorts/V1ksCjZy4Bc", chaine: "cl3o", vues: 289943, likes: 9550, titre: "Qui marie les femmes de Rudeus dans la timeline sans Rudeus ?", desc: "Short pour cl3o.", tags: ["Anime"] },
+    { format: "short", lien: "https://www.youtube.com/shorts/6mLLCHNnQ4I", chaine: "cl3o", vues: 266429, likes: 13047, titre: "Pourquoi Spider-Man est le seul à souffrir lors du snap ?", desc: "Short pour cl3o.", tags: ["Ciné"] },
+    { format: "short", lien: "https://www.youtube.com/shorts/jUuSU0N0RFo", chaine: "Kapy", vues: 260844, likes: 7403, titre: "Le secret pour trouver du diamant facilement", desc: "Short pour Kapy.", tags: ["Minecraft"] },
+    { format: "short", lien: "https://www.youtube.com/shorts/2OZVVHKWic4", chaine: "cl3o", vues: 237802, likes: 8810, titre: "Qui sont les personnages les plus forts de Rick et Morty ?", desc: "Short pour cl3o.", tags: ["Rick et Morty"] },
+    { format: "short", lien: "https://www.youtube.com/shorts/YMCTgJ-_HLw", chaine: "azurayte", vues: 16353, likes: 565, titre: "Le métier des Mugiwara dans la vraie vie", desc: "Short pour azurayte.", tags: ["One Piece"] },
   ],
 
   // Playlists portfolio : colle le lien de la playlist (avec list=...)

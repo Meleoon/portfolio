@@ -58,6 +58,7 @@
       <div class="hero-grid">
         <div class="hero-left">
           <p class="punch"><mark class="m-pink" id="heroName">MELEON</mark></p>
+          <p class="hook" id="hook"></p>
           <p class="hero-intro" id="heroIntro"></p>
           <div class="hero-btns">
             <a class="btn btn-black" href="#montages">Voir les montages →</a>
@@ -105,22 +106,19 @@
 
   <div class="marquee"><div class="marquee-track" data-items="Montage|Shorts|Motion design|Sound design|Dispo maintenant"></div></div>
 
-
   <div class="tl" data-seq="SEQ_01 — MONTAGES"></div>
 
-  <!-- ===== MONTAGES ===== -->
+  <!-- ===== 2. MEDLEY DES CRÉATEURS (montages groupés par chaîne, avec leurs stats) ===== -->
   <section class="sec sec-paper" id="montages">
     <div class="wrap">
       <div class="work-head reveal">
         <div>
           <span class="tag-black" data-level></span>
-          <h2 class="h-big cut">Ce que<br />j'ai monté</h2>
+          <h2 class="h-big cut">Ils m'ont fait<br />confiance</h2>
         </div>
         <span class="outline-count" id="workCount">00</span>
       </div>
-      <div id="longs"></div>
-      <h3 class="sub-label reveal" id="shortsLabel">&gt;&gt; Meilleurs shorts !!</h3>
-      <div class="cards" id="shorts"></div>
+      <div id="creators"></div>
     </div>
   </section>
 
@@ -135,9 +133,47 @@
     </div>
   </section>
 
+  <!-- ===== 3. PREUVE SOCIALE : témoignages (masqués tant que afficherAvis: false dans data.js) ===== -->
+  <div class="marquee" id="mqAvis"><div class="marquee-track" data-items="Ils en parlent|Témoignages"></div></div>
+  <section class="sec sec-paper" id="avis">
+    <div class="wrap">
+      <span class="tag-black" data-level></span>
+      <h2 class="h-big cut reveal">Ils en parlent</h2>
+      <div class="reviews" id="reviews"></div>
+    </div>
+  </section>
+
+  <!-- ===== 4. PROCESS ===== -->
+  <section class="sec sec-dark" id="process">
+    <div class="wrap">
+      <span class="tag-lime" data-level></span>
+      <h2 class="h-big cut reveal">Mon process</h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <!-- ===== 5. OFFRES ===== -->
+  <section class="sec sec-paper" id="offres">
+    <div class="wrap">
+      <span class="tag-black" data-level></span>
+      <h2 class="h-big cut reveal">Les offres</h2>
+      <div class="offers" id="offers"></div>
+    </div>
+  </section>
+
+  <!-- ===== CTA FINAL ===== -->
+  <section class="sec sec-lime contact" id="closer">
+    <div class="wrap">
+      <span class="tag-black">INSERT COIN</span>
+      <h2 class="h-big cut reveal">On monte ta<br />prochaine vidéo ?</h2>
+      <p class="contact-status" data-status></p>
+      <div class="contact-btns" data-contact></div>
+    </div>
+  </section>
+
   </div>
 
-  <!-- ===================== VUE À PROPOS : fiche joueur, chiffres, avis ===================== -->
+  <!-- ===================== VUE À PROPOS : fiche joueur ===================== -->
   <div class="view" id="a-propos" data-view hidden>
   <!-- ===== PROFIL ===== -->
   <section class="sec sec-dark" id="profil">
@@ -170,16 +206,6 @@
 
   <!-- ===== CHIFFRES ===== -->
   <section class="numbers"><div class="wrap num-grid" id="numGrid"></div></section>
-
-  <!-- ===== AVIS (masquable via afficherAvis dans data.js) ===== -->
-  <div class="marquee" id="mqAvis"><div class="marquee-track" data-items="Avis clients|Ils en parlent"></div></div>
-  <section class="sec sec-paper" id="avis">
-    <div class="wrap">
-      <span class="tag-black">AVIS !!</span>
-      <h2 class="h-big cut reveal">Kind words</h2>
-      <div class="reviews" id="reviews"></div>
-    </div>
-  </section>
   </div>
 
   <!-- ===================== VUE CONTACT ===================== -->
@@ -192,8 +218,8 @@
     <div class="wrap">
       <span class="tag-black">INSERT COIN</span>
       <h2 class="h-big cut reveal">On monte ta<br />prochaine vidéo ?</h2>
-      <p class="contact-status" id="contactStatus"></p>
-      <div class="contact-btns" id="contactBtns"></div>
+      <p class="contact-status" data-status></p>
+      <div class="contact-btns" data-contact></div>
     </div>
   </section>
   </div>

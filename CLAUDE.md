@@ -53,6 +53,14 @@ Effets de l'archive (scintillement retiré, filtre VHS des miniatures retiré) :
 - cheat code : ↑↑↓↓←→←→BA (ou 5 taps sur la photo de profil)
 Tout est coupé si `prefers-reduced-motion`. Le style doit rester « fait main / monteur », jamais lisse ou générique.
 
+## Structure marketing de l'Accueil (conseil d'un expert, construit « comme un short »)
+1. Hook : les plus grosses data dans le hero (`#hook` : vues générées, créateurs, record)
+2. Medley des créateurs : montages groupés par chaîne avec leurs stats (`#creators`, champ `chaine` de data.js)
+3. Preuve sociale : témoignages vidéo (`avis` avec `lien`, section cachée tant que `afficherAvis: false`)
+4. Process (`process` dans data.js, brouillon à valider)
+5. Offres avec prix (`offres` dans data.js) puis CTA final vers le contact.
+Ne jamais inventer de prix, de stats ni de témoignages : tout vient du créateur.
+
 ## Avis clients
 N'afficher que de **vrais** avis, avec l'accord des personnes. Ne jamais inventer d'avis.
 Un avis avec `aRemplacer: true` s'affiche comme un emplacement vide.

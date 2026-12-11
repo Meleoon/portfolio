@@ -65,8 +65,25 @@ const SITE = {
     { lien: "https://www.youtube.com/watch?v=75HPL-Dz1yA&list=PLJPI45nGplvY", titre: "Shorts", desc: "Tous mes formats verticaux à la suite." },
   ],
 
-  // Avis clients : UNIQUEMENT de vrais avis, avec l'accord de la personne.
-  // afficherAvis: false → la section « Avis » est masquée sur le site.
+  // Process (brouillon à corriger) : ce qui te rend différent, étape par étape
+  process: [
+    { titre: "Le brief", texte: "Tu m'envoies tes rushs, ta chaîne et 2-3 vidéos que tu aimes. Je cale le ton, le format et le public visé avant de toucher à quoi que ce soit." },
+    { titre: "Le hook", texte: "Les 3 premières secondes décident de tout. Je cherche le moment le plus fort de tes rushs et je construis le début autour." },
+    { titre: "Le rythme", texte: "Je coupe chaque blanc, chaque hésitation. Zooms, textes et changements de plan tombent pile pour garder l'attention jusqu'à la fin." },
+    { titre: "Le son", texte: "Musique, SFX et mixage : le sound design fait la moitié de l'émotion, je le traite comme une partie du montage, pas comme un bonus." },
+    { titre: "La livraison", texte: "Tu reçois la vidéo prête à publier. Tu me fais tes retours, j'ajuste jusqu'à ce que tu sois content." },
+  ],
+
+  // Offres : prix affichés tels quels ; « inclus » = brouillon à corriger
+  offres: [
+    { nom: "Short", prix: "15 – 20 €", unite: "par short", inclus: ["Format vertical 9:16", "Hook travaillé dès la 1re seconde", "Sous-titres animés", "Sound design et SFX", "Prêt à publier"] },
+    { nom: "Vidéo longue", prix: "5 – 10 €", unite: "par minute de vidéo finale", inclus: ["Dérush de tes rushs", "Montage rythmé, sans temps mort", "Motion design (titres, zooms, textes)", "Musique et sound design"] },
+    { nom: "Sur mesure", prix: "On en parle", unite: "plusieurs vidéos, contrat au mois…", inclus: ["Volume régulier de shorts ou de vidéos", "Même style d'une vidéo à l'autre", "Tarif adapté au volume"] },
+  ],
+
+  // Témoignages / avis : UNIQUEMENT de vrais retours, avec l'accord de la personne.
+  // lien (optionnel) : lien YouTube d'un témoignage vidéo → affiché en lecteur.
+  // afficherAvis: false → la section est masquée sur le site.
   afficherAvis: false,
   // Tant que "aRemplacer" est à true, la carte s'affiche comme un emplacement vide.
   avis: [

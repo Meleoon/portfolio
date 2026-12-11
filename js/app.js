@@ -23,7 +23,6 @@
   }
 
   const S = SITE;
-  const longs = S.montages.filter((m) => m.format !== "short");
   const shorts = S.montages.filter((m) => m.format === "short");
   const totalVues = shorts.reduce((s, m) => s + (m.vues || 0), 0);
   const totalLikes = shorts.reduce((s, m) => s + (m.likes || 0), 0);
@@ -40,7 +39,13 @@
   $("#heroIntro").innerHTML = `<b>${esc(S.bio.role.split(/,\s*/).join(" · "))}</b><span>${esc(S.bio.mission)}</span>`;
   $("#playerName").textContent = S.pseudo;
   $("#lastUpdate").textContent = S.derniereMaj;
-  $("#contactStatus").textContent = S.bio.statut;
+  $$("[data-status]").forEach((el) => (el.textContent = S.bio.statut));
+  // hook du hero : les plus grosses data d'abord
+  $("#hook").innerHTML = [
+    totalVues && `<span><b>${num(totalVues)}</b> vues générées</span>`,
+    chaines.size && `<span><b>${chaines.size}</b> créateurs</span>`,
+    record && `<span>record <b>${num(record)}</b> sur un short</span>`,
+  ].filter(Boolean).join("");
 
   if (totalVues) $("#viewsCount").dataset.count = totalVues; else $("#wViews").remove();
   const todo = [
@@ -115,46 +120,63 @@
       </div>
     </article>`;
 
-  /* ---------- montages ---------- */
-  $("#workCount").textContent = pad(S.montages.length);
-  $("#longs").innerHTML = longs.map((m, i) => feature({
-    vid: videoId(m.lien), label: m.titre, desc: m.desc, color: "lav",
-    file: `montage_${pad(i + 1)}.mp4`, kicker: "Vidéo longue", chip: m.chaine && !(m.desc || "").includes(m.chaine) ? `pour ${m.chaine}` : "",
-  })).join("") + feature({
-    // emplacement vide en fin de liste : invite à proposer sa vidéo
-    cls: "slot-card", color: "yellow", file: `montage_${pad(longs.length + 1)}.mp4`, kicker: "Vidéo longue",
-    label: "Ta vidéo ?", desc: "La prochaine vidéo longue de cette liste, ça pourrait être la tienne.",
-    media: `<a class="vid slot" href="#contact"><span class="plus">+</span><span class="slot-t">Ta vidéo ici ?</span><small>LECTURE EN ATTENTE</small></a>`,
-    extra: `<a class="btn btn-black" href="#contact">On en parle →</a>`,
-  });
-  if (!shorts.length) $("#shortsLabel").remove();
-  $("#shorts").innerHTML = shorts.map((m, i) => {
-    const c = COLORS[i % COLORS.length];
-    const tag = (m.tags || [])[0];
+  /* ---------- medley des créateurs : montages groupés par chaîne, du plus vu au moins vu ---------- */
+  const card = (m, i) => {
+    const c = COLORS[i % COLORS.length], tag = (m.tags || [])[0], vert = m.format === "short";
     return `
-    <article class="card c-${c} reveal" style="--r:${TILTS[i % TILTS.length]}deg">
-      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-t">${pad(i + 1)} / ${esc((m.chaine || "short").toLowerCase())}</span></div>
-      <div class="card-media">${tag ? `<span class="card-tag">${esc(tag)}</span>` : ""}${player({ vid: videoId(m.lien), label: m.titre, vert: true })}</div>
+    <article class="card c-${c} ${vert ? "" : "card-long"} reveal" style="--r:${TILTS[i % TILTS.length]}deg">
+      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-t">${vert ? "short" : "vidéo longue"}</span></div>
+      <div class="card-media">${tag ? `<span class="card-tag">${esc(tag)}</span>` : ""}${player({ vid: videoId(m.lien), label: m.titre, vert })}</div>
       <div class="card-foot">
         ${m.vues ? `<div class="card-num"><b>${num(m.vues)}</b><small>vues${m.likes ? ` · ♥ ${num(m.likes)}` : ""}</small></div>` : ""}
         <h3>${esc(m.titre)}</h3>
-        ${m.chaine ? `<span class="chip">Short pour ${esc(m.chaine)}</span>` : ""}
       </div>
     </article>`;
-  }).join("") + (() => {
-    // emplacement vide en fin de liste : « ton short ? »
-    const i = shorts.length, c = COLORS[i % COLORS.length];
-    return `
-    <article class="card c-${c} slot-card reveal" style="--r:${TILTS[i % TILTS.length]}deg">
-      <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-t">${pad(i + 1)} / toi ?</span></div>
-      <div class="card-media"><a class="vid vert slot" href="#contact"><span class="plus">+</span><span class="slot-t">Ton short<br />ici ?</span><small>EN ATTENTE</small></a></div>
-      <div class="card-foot">
-        <div class="card-num"><b>???</b><small>vues à venir</small></div>
-        <h3>Ton prochain short, monté pour qu'on le regarde jusqu'au bout.</h3>
-        <a class="chip" href="#contact">Short pour toi →</a>
+  };
+  const groups = [];
+  S.montages.forEach((m) => {
+    const name = m.chaine || S.pseudo;
+    let g = groups.find((x) => x.name.toLowerCase() === name.toLowerCase());
+    if (!g) groups.push((g = { name, list: [], vues: 0, likes: 0 }));
+    g.list.push(m); g.vues += m.vues || 0; g.likes += m.likes || 0;
+  });
+  groups.sort((a, b) => b.vues - a.vues);
+  $("#workCount").textContent = pad(groups.length);
+  const stat = (v, l) => `<span><b>${v}</b> ${l}</span>`;
+  $("#creators").innerHTML = groups.map((g) => `
+    <div class="creator">
+      <div class="creator-head reveal">
+        <h3>${esc(g.name)}</h3>
+        <div class="creator-stats">${g.vues ? stat(num(g.vues), "vues") : ""}${g.likes ? stat(num(g.likes), "likes") : ""}${stat(g.list.length, g.list.length > 1 ? "montages" : "montage")}</div>
       </div>
-    </article>`;
-  })();
+      <div class="cards">${g.list.map(card).join("")}</div>
+    </div>`).join("") + `
+    <div class="creator">
+      <div class="creator-head reveal"><h3>Toi ?</h3><div class="creator-stats">${stat("???", "vues à venir")}</div></div>
+      <div class="cards">
+        <article class="card c-lime slot-card reveal" style="--r:-1deg">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-t">ta chaîne</span></div>
+          <div class="card-media"><a class="vid vert slot" href="#offres"><span class="plus">+</span><span class="slot-t">Ta vidéo<br />ici ?</span><small>EN ATTENTE</small></a></div>
+          <div class="card-foot"><h3>La prochaine chaîne de cette liste, ça peut être la tienne.</h3><a class="chip" href="#offres">Voir les offres →</a></div>
+        </article>
+      </div>
+    </div>`;
+
+  /* ---------- process ---------- */
+  $("#steps").innerHTML = (S.process || []).map((s, i) => `
+    <li class="step reveal" style="--r:${TILTS[i % TILTS.length] * .6}deg"><span class="step-n">${pad(i + 1)}</span><h3>${esc(s.titre)}</h3><p>${esc(s.texte)}</p></li>`).join("");
+  if (!(S.process || []).length) $("#process").remove();
+
+  /* ---------- offres ---------- */
+  $("#offers").innerHTML = (S.offres || []).map((o, i) => `
+    <article class="offer c-${COLORS[(i + 1) % COLORS.length]} reveal" style="--r:${TILTS[i % TILTS.length] * .6}deg">
+      <h3>${esc(o.nom)}</h3>
+      <p class="offer-price">${esc(o.prix)}</p>
+      <p class="offer-unit">${esc(o.unite || "")}</p>
+      <ul>${(o.inclus || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <a class="btn btn-black" href="#contact">Je veux ça →</a>
+    </article>`).join("");
+  if (!(S.offres || []).length) $("#offres").remove();
 
   /* ---------- playlists ---------- */
   $("#playlistList").innerHTML = S.playlists.map((p, i) => {
@@ -172,6 +194,7 @@
   } else {
     $("#reviews").innerHTML = S.avis.map((a) => `
       <article class="review reveal ${a.aRemplacer ? "placeholder" : ""}">
+        ${a.lien ? player({ vid: videoId(a.lien), label: `Témoignage de ${a.nom}`, vert: /\/shorts\//.test(a.lien) }) : ""}
         <div class="stars" aria-label="${a.note} sur 5">${"★".repeat(a.note)}${"☆".repeat(5 - a.note)}</div>
         <p>« ${esc(a.texte)} »</p>
         <div class="who">${esc(a.nom)} <small>${esc(a.chaine || "")}</small></div>
@@ -184,14 +207,14 @@
   const c = S.contacts;
   let html = "";
   if (c.youtube) html += `<a class="btn btn-pink" href="${esc(c.youtube)}" target="_blank" rel="noopener">▶ YouTube</a>`;
-  if (c.discordPseudo) html += `<button class="btn btn-lav" id="copyDiscord" type="button">Discord : ${esc(c.discordPseudo)} · copier</button>`;
+  if (c.discordPseudo) html += `<button class="btn btn-lav copy-discord" type="button">Discord : ${esc(c.discordPseudo)} · copier</button>`;
   if (c.discordServeur) html += `<a class="btn btn-paper" href="${esc(c.discordServeur)}" target="_blank" rel="noopener">Serveur Discord →</a>`;
   if (c.email) html += `<a class="btn btn-black" href="mailto:${esc(c.email)}">✉ ${esc(c.email)}</a>`;
-  $("#contactBtns").innerHTML = html;
+  $$("[data-contact]").forEach((el) => (el.innerHTML = html)); // fin de l'accueil + onglet Contact
   const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800); };
-  $("#copyDiscord")?.addEventListener("click", async () => {
+  $$(".copy-discord").forEach((bt) => bt.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(c.discordPseudo); toast("Pseudo Discord copié !"); } catch { toast(c.discordPseudo); }
-  });
+  }));
 
   /* ---------- bandeaux ---------- */
   $$(".marquee-track").forEach((el) => {
